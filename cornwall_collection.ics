@@ -6,36 +6,14 @@ METHOD:PUBLISH
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:413639a84f064948cca95a233f6bddd43e995ab5@cornwall-waste.local
-SUMMARY:Food Waste Collection
-DESCRIPTION:Source for cornwall.gov.uk services for Cornwall Council
-URL:https://cornwall.gov.uk
-DTSTAMP:20261204T141703Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-X-ICON:mdi:food-apple
-SEQUENCE:0
-END:VEVENT
-BEGIN:VEVENT
 UID:6612f1fe63c3d8724a3987f812828ad82f6c421f@cornwall-waste.local
 SUMMARY:Recycling Collection
 DESCRIPTION:Source for cornwall.gov.uk services for Cornwall Council
 URL:https://cornwall.gov.uk
-DTSTAMP:20261204T141703Z
+DTSTAMP:20261205T151041Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 X-ICON:mdi:recycle
-SEQUENCE:0
-END:VEVENT
-BEGIN:VEVENT
-UID:2ffcbd402a875f9f56ddbb64d2b1d735026695c7@cornwall-waste.local
-SUMMARY:Rubbish Collection
-DESCRIPTION:Source for cornwall.gov.uk services for Cornwall Council
-URL:https://cornwall.gov.uk
-DTSTAMP:20261204T141703Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-X-ICON:mdi:delete
 SEQUENCE:0
 END:VEVENT
 BEGIN:VEVENT
@@ -43,7 +21,7 @@ UID:6b6e7eef2efe1e42647dd518c45da0863e8e4194@cornwall-waste.local
 SUMMARY:Garden Waste Collection
 DESCRIPTION:Source for cornwall.gov.uk services for Cornwall Council
 URL:https://cornwall.gov.uk
-DTSTAMP:20261204T141703Z
+DTSTAMP:20261205T151041Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 X-ICON:mdi:flower
