@@ -1,4 +1,5 @@
 """Reject malformed, empty or stale candidate collection feeds before publication."""
+
 import re
 import sys
 from datetime import date, datetime, timedelta

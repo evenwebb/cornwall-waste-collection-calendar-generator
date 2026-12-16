@@ -64,12 +64,17 @@ jobs:
       - uses: astral-sh/setup-uv@v4
         with:
           enable-cache: true
-          cache-dependency-glob: requirements.txt
+          cache-dependency-glob: requirements*.txt
 
       - name: Install dependencies
         env:
           UV_SYSTEM_PYTHON: 1
-        run: uv pip install -r requirements.txt
+        run: uv pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Check Python formatting and lint
+        run: |
+          ruff format --check cornwall_collection.py scripts tests
+          ruff check cornwall_collection.py scripts tests
 
       - name: Run tests
         run: python -m unittest discover -s tests

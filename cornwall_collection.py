@@ -60,16 +60,10 @@ COLLECTION_CONFIG = {
 }
 NAME_MAP = {key: value["summary"] for key, value in COLLECTION_CONFIG.items()}
 ICON_MAP = {key: value["icon"] for key, value in COLLECTION_CONFIG.items()}
-INCLUDE_VARS = {
-    value["summary"]: value["include_env"] for value in COLLECTION_CONFIG.values()
-}
+INCLUDE_VARS = {value["summary"]: value["include_env"] for value in COLLECTION_CONFIG.values()}
 COLLECTION_ALIASES = {
-    token.casefold(): value["summary"]
-    for token, value in COLLECTION_CONFIG.items()
-} | {
-    value["summary"].casefold(): value["summary"]
-    for value in COLLECTION_CONFIG.values()
-}
+    token.casefold(): value["summary"] for token, value in COLLECTION_CONFIG.items()
+} | {value["summary"].casefold(): value["summary"] for value in COLLECTION_CONFIG.values()}
 
 logger = logging.getLogger(__name__)
 
@@ -301,9 +295,7 @@ class SourceArgumentNotFoundWithSuggestions(Exception):
 
     def __init__(self, argument: str, value: str, suggestions: list[str]) -> None:
         suggestion_text = ", ".join(suggestions)
-        message = (
-            f"Unable to find {argument}: {value}. Did you mean one of: {suggestion_text}"
-        )
+        message = f"Unable to find {argument}: {value}. Did you mean one of: {suggestion_text}"
         super().__init__(message)
 
 
@@ -464,9 +456,7 @@ class Source:
             # Find the UPRN based on the postcode and the property name/number
             if self._uprn is None:
                 if not self._postcode:
-                    raise ValueError(
-                        "Either UPRN or POSTCODE must be provided"
-                    )
+                    raise ValueError("Either UPRN or POSTCODE must be provided")
 
                 logger.info(
                     "Looking up UPRN for postcode: %s, house: %s",
@@ -540,7 +530,9 @@ class Source:
                 try:
                     collection_date = self._parse_collection_date(date_str)
                     if collection_date < date.today():
-                        logger.warning("Ignoring past collection date for %s: %s", collection, collection_date)
+                        logger.warning(
+                            "Ignoring past collection date for %s: %s", collection, collection_date
+                        )
                         continue
                     entries.append(
                         Collection(
@@ -565,12 +557,7 @@ class Source:
 
 def _escape_ics_text(value: str) -> str:
     """Escape text for ICS properties."""
-    return (
-        value.replace("\\", "\\\\")
-        .replace(";", r"\;")
-        .replace(",", r"\,")
-        .replace("\n", r"\n")
-    )
+    return value.replace("\\", "\\\\").replace(";", r"\;").replace(",", r"\,").replace("\n", r"\n")
 
 
 def _build_uid(collection: Collection, source_id: str) -> str:
