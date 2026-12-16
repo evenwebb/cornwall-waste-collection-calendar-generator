@@ -108,7 +108,7 @@ All settings are optional unless stated otherwise.
 | `INCLUDE_GARDEN` | No | enabled | Set `false` to exclude garden events. |
 | `ENABLE_COLLECTIONS` | No | - | Comma-separated allow list (e.g. `Food,Recycling`). |
 | `DISABLE_COLLECTIONS` | No | - | Comma-separated deny list (overrides allow list). |
-| `FAIL_ON_EMPTY` | No | `false` | Exit with error if no events remain after filtering. |
+| `FAIL_ON_EMPTY` | No | `false` locally, `true` in GitHub Actions | Exit with error if no events remain after filtering. |
 | `OUTPUT_FILENAME` | No | `cornwall_collection.ics` | Output file path/name. |
 | `TITLE` | No | `Cornwall Council` | Calendar title metadata. |
 | `DESCRIPTION` | No | `Source for cornwall.gov.uk services for Cornwall Council` | Event description metadata. |
@@ -195,7 +195,7 @@ Example:
 - `🔍` If no collections are found, verify `UPRN` or postcode/address values.
 - `🏡` If using postcode mode, confirm `HOUSE_NUMBER_OR_NAME` matches council formatting.
 - `📣` Set `LOG_LEVEL=DEBUG` for more verbose diagnostics.
-- `🚫` Use `FAIL_ON_EMPTY=true` in CI to fail fast on empty calendars.
+- `🚫` GitHub Actions treats an empty calendar as an error and keeps the last feed. Set the repository variable `FAIL_ON_EMPTY=false` to allow intentionally empty runs.
 
 ---
 

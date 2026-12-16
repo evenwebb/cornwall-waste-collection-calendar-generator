@@ -416,21 +416,20 @@ class Source:
         today = date.today()
         current_year = today.year
 
-        # Strip ordinal suffixes before parsing (e.g. "1st Jan" -> "1 Jan")
-        date_str = re.sub(r"(\d+)(st|nd|rd|th)\b", r"\1", date_str)
-        # Strip any existing year the site might add (e.g. "7 Aug 2026" -> "7 Aug")
-        date_str = re.sub(r"\s+\d{4}$", "", date_str)
-        # Parse with current year first
-        parsed_date = datetime.strptime(f"{date_str} {current_year}", "%d %b %Y").date()
+        # Preserve an explicit year; only infer a year for day/month values.
+        cleaned = " ".join(date_str.split())
+        cleaned = re.sub(r"(\d+)(st|nd|rd|th)\b", r"\1", cleaned, flags=re.IGNORECASE)
+        if re.search(r"\s+\d{4}$", cleaned):
+            return datetime.strptime(cleaned, "%d %b %Y").date()
 
-        # The service returns upcoming collections; if this year is already in the past,
-        # roll forward to the same date in the next year.
-        if parsed_date < today:
-            parsed_date = datetime.strptime(
-                f"{date_str} {current_year + 1}", "%d %b %Y"
-            ).date()
-
-        return parsed_date
+        for year in (current_year, current_year + 1):
+            try:
+                parsed = datetime.strptime(f"{cleaned} {year}", "%d %b %Y").date()
+            except ValueError:
+                continue
+            if parsed >= today:
+                return parsed
+        raise ValueError(f"Invalid upcoming collection date: {date_str!r}")
 
     def fetch(self) -> list[Collection]:
         """Fetch waste collection dates from Cornwall Council website.
@@ -540,6 +539,9 @@ class Source:
 
                 try:
                     collection_date = self._parse_collection_date(date_str)
+                    if collection_date < date.today():
+                        logger.warning("Ignoring past collection date for %s: %s", collection, collection_date)
+                        continue
                     entries.append(
                         Collection(
                             collection_date,
