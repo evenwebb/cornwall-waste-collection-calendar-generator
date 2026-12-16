@@ -94,7 +94,7 @@ jobs:
                 echo "::notice::Empty collection result explicitly allowed; keeping the previous feed"
                 echo "generated=false" >> "$GITHUB_OUTPUT"
                 exit 0
-              elif [ "$status" = generated ] && python validate_ics.py "$tmp/candidate.ics" 2>&1 | tee -a logs/scraper.log; then
+              elif [ "$status" = generated ] && python scripts/validate_calendar.py "$tmp/candidate.ics" 2>&1 | tee -a logs/scraper.log; then
                 mkdir -p -- "$(dirname -- "$output")"
                 mv -T -- "$tmp/candidate.ics" "$output"
                 echo "generated=true" >> "$GITHUB_OUTPUT"

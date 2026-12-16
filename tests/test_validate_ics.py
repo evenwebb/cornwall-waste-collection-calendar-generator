@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from cornwall_collection import Collection, write_ics_file
-from validate_ics import validate
+from scripts.validate_calendar import validate
 
 
 class ValidateCalendarTests(unittest.TestCase):

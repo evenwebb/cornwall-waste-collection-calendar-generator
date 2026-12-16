@@ -24,6 +24,7 @@ share/python-wheels/
 MANIFEST
 
 # Virtual environments
+.venv/
 venv/
 env/
 ENV/
@@ -57,3 +58,7 @@ htmlcov/
 # Generated audit/planning files
 AUDIT-REPORT.md
 FEATURE-SUGGESTIONS.md
+
+# Workflow diagnostics and local scrape artefacts
+logs/
+*.log

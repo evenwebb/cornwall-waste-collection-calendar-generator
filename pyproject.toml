@@ -20,6 +20,9 @@ cornwall-collection = "cornwall_collection:main"
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools]
+py-modules = ["cornwall_collection"]
+
 [tool.ruff]
 line-length = 88
 target-version = "py39"

@@ -20,6 +20,7 @@ Automatically fetches upcoming Cornwall Council waste collection dates and gener
 - [🧩 Dependencies](#-dependencies)
 - [🛠️ Troubleshooting](#️-troubleshooting)
 - [⚠️ Known Limitations](#️-known-limitations)
+- [Project layout](#project-layout)
 - [📄 License](#-license)
 
 ---
@@ -203,6 +204,24 @@ Example:
 
 - `🧱` Parsing depends on Cornwall Council page/API response structure.
 - `🕒` Calendar subscription refresh timing is controlled by each calendar provider/app.
+
+---
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `cornwall_collection.py` | Scraper and command-line entry point. |
+| `cornwall_collection.ics` | Published calendar. Keep this path unchanged for existing subscriptions. |
+| `scripts/validate_calendar.py` | Checks each new calendar before publishing it. |
+| `tests/` | Date parsing and calendar validation regression tests. |
+| `.github/workflows/scrape.yml` | Scheduled scrape, validation and publication. |
+| `.env.example` | Local configuration template. |
+
+The default HTTP cache remains at `.http_cache.json` for compatibility;
+`HTTP_CACHE_FILE` and `OUTPUT_FILENAME` still support custom paths. Keep local
+credentials in `.env`, not in tracked files, and treat the HTTP cache as potentially
+containing property-specific data.
 
 ---
 
