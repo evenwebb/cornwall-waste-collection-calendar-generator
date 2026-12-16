@@ -195,7 +195,7 @@ Example:
 - `🔍` If no collections are found, verify `UPRN` or postcode/address values.
 - `🏡` If using postcode mode, confirm `HOUSE_NUMBER_OR_NAME` matches council formatting.
 - `📣` Set `LOG_LEVEL=DEBUG` for more verbose diagnostics.
-- `🚫` GitHub Actions treats an empty calendar as an error and keeps the last feed. Set the repository variable `FAIL_ON_EMPTY=false` to allow intentionally empty runs.
+- `🚫` GitHub Actions only publishes a fresh calendar after validating that every collection date is upcoming. It treats an empty calendar as an error and keeps the last feed. Set the repository variable `FAIL_ON_EMPTY=false` to allow intentionally empty runs.
 
 ---
 

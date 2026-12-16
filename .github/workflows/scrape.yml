@@ -67,17 +67,32 @@ jobs:
         run: python -m unittest discover -s tests
 
       - name: Run scraper (with retries)
+        id: scrape
         shell: bash
         run: |
           mkdir -p logs
+          output="${OUTPUT_FILENAME:-cornwall_collection.ics}"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf -- "$tmp"' EXIT
           ATTEMPTS="${SCRAPER_RUN_ATTEMPTS:-2}"
           if [ "$ATTEMPTS" -lt 1 ]; then ATTEMPTS=1; fi
           attempt=1
           while [ "$attempt" -le "$ATTEMPTS" ]; do
+            rm -f -- "$tmp/candidate.ics" "$tmp/status"
             echo "Scraper attempt $attempt/$ATTEMPTS"
-            if python cornwall_collection.py 2>&1 | tee logs/scraper.log; then
-              echo "Scraper completed successfully"
-              exit 0
+            if OUTPUT_FILENAME="$tmp/candidate.ics" SCRAPE_STATUS_FILE="$tmp/status" python cornwall_collection.py 2>&1 | tee logs/scraper.log; then
+              status="$(cat "$tmp/status" 2>/dev/null || true)"
+              if [ "$status" = empty ] && [ ! -e "$tmp/candidate.ics" ]; then
+                echo "::notice::Empty collection result explicitly allowed; keeping the previous feed"
+                echo "generated=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              elif [ "$status" = generated ] && python validate_ics.py "$tmp/candidate.ics" 2>&1 | tee -a logs/scraper.log; then
+                mkdir -p -- "$(dirname -- "$output")"
+                mv -T -- "$tmp/candidate.ics" "$output"
+                echo "generated=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              echo "Scraper did not produce a fresh, valid calendar" | tee -a logs/scraper.log
             fi
             if [ "$attempt" -lt "$ATTEMPTS" ]; then
               sleep_seconds=$((attempt * 20))
@@ -90,6 +105,7 @@ jobs:
           exit 1
 
       - name: Commit updated calendar
+        if: steps.scrape.outputs.generated == 'true'
         run: |
           OUTPUT_FILE="${OUTPUT_FILENAME:-cornwall_collection.ics}"
           CACHE_FILE="${HTTP_CACHE_FILE:-.http_cache.json}"
@@ -190,7 +206,7 @@ jobs:
             }
 
       - name: Auto-close stale failure issue after 2 successful runs
-        if: success() && env.CREATE_FAILURE_ISSUE == 'true'
+        if: success() && steps.scrape.outputs.generated == 'true' && env.CREATE_FAILURE_ISSUE == 'true'
         uses: actions/github-script@v7
         with:
           script: |

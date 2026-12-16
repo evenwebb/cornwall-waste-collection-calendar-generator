@@ -699,6 +699,13 @@ def validate_environment(
     return uprn, postcode, house
 
 
+def _record_scrape_result(result: str) -> None:
+    """Report expected no-op results to CI without parsing log messages."""
+    status_file = os.getenv("SCRAPE_STATUS_FILE")
+    if status_file:
+        Path(status_file).write_text(result + "\n", encoding="utf-8")
+
+
 def main() -> None:
     """Fetch and print waste collection dates, then generate an iCalendar file.
 
@@ -768,7 +775,8 @@ def main() -> None:
             message = "No collections found"
             if fail_on_empty:
                 raise EmptyCollectionsError(message)
-            logger.warning(message)
+            logger.warning("%s; keeping previous calendar (FAIL_ON_EMPTY=false)", message)
+            _record_scrape_result("empty")
             return
 
         # Filter based on user preferences
@@ -793,7 +801,8 @@ def main() -> None:
             message = "No collections remain after filtering"
             if fail_on_empty:
                 raise EmptyCollectionsError(message)
-            logger.warning(message)
+            logger.warning("%s; keeping previous calendar (FAIL_ON_EMPTY=false)", message)
+            _record_scrape_result("empty")
             return
 
         # Display and save results
@@ -808,6 +817,7 @@ def main() -> None:
             source_id=source_id,
         )
 
+        _record_scrape_result("generated")
         logger.info("Processing complete")
 
     except (
