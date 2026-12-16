@@ -4,9 +4,9 @@ version = "1.0.0"
 description = "Fetches waste collection dates from Cornwall Council website and generates an iCalendar file"
 readme = "README.md"
 requires-python = ">=3.9"
-license = {text = "GPL-3.0-or-later"}
+license = "GPL-3.0-or-later"
 authors = [
-    {name = "Steven", email = ""}
+    {name = "Steven"}
 ]
 dependencies = [
     "requests>=2.31.0",
@@ -17,7 +17,7 @@ dependencies = [
 cornwall-collection = "cornwall_collection:main"
 
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
